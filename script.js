@@ -102,6 +102,7 @@
     'Backend Developer',
     'Machine Learning Enthusiast',
     'AI Enthusiast',
+    'Data Science Enthusiast'
   ];
   let typedStarted = false;
 
