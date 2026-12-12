@@ -313,7 +313,6 @@
      ======================================================================== */
   const terminalIntro = document.getElementById('terminal-intro');
   const terminalOutput = document.getElementById('terminal-output');
-  const skipIntroBtn = document.getElementById('skip-intro');
   const INTRO_STORAGE_KEY = 'portfolio_intro_seen';
 
   const getIntroSeen = () => {
@@ -347,10 +346,6 @@
         terminalIntro.hidden = true;
       }, 600);
     };
-
-    if (skipIntroBtn) {
-      skipIntroBtn.addEventListener('click', closeTerminalIntro);
-    }
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !terminalIntro.hidden) {
