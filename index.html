@@ -1,261 +1,784 @@
 <!DOCTYPE html>
-<html lang="en" style="scroll-behavior: smooth;padding: 0px; margin: 0px; overflow-x: hidden;height: 100%; width: 100%;">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JEWEL JOSEPH LIJO</title>
-    <link rel="icon" href="Images/Title&About-Profile.jpg" type="image/icon type">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <script src="Script.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JEWEL JOSEPH LIJO</title>
+  <link rel="icon" href="Images/Title&About-Profile.jpg" type="image/icon type">
+
+  <!-- Google Fonts: Inter, Poppins & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body id="main-body" style="padding: 0px; margin: 0px; overflow-x: hidden;height: 100%; width: 100%; background-color:#D3D3D3">
-  <header id="header" class="bg-light" style="position: fixed; width: 100%; z-index: 1;">
-    <div class="row">
-      <div class="col-8 col-md-6 p-1 pl-4 mt-3 text-secondary" style="font-family:'Times New Roman', Times, serif;">
-        <h1 style="font-size: 165%;">JEWEL JOSEPH LIJO</h1>
+<body id="main-body">
+  <!-- Terminal-Style Intro Overlay (activated by JS once per session) -->
+  <div id="terminal-intro" class="terminal-intro" role="dialog" aria-modal="true" aria-label="Portfolio terminal introduction" hidden>
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <div class="terminal-dots" aria-hidden="true">
+          <span class="t-dot t-dot-red"></span>
+          <span class="t-dot t-dot-yellow"></span>
+          <span class="t-dot t-dot-green"></span>
+        </div>
+        <span class="terminal-title">jewel@portfolio: ~</span>
+        <button id="skip-intro" class="terminal-skip-btn" type="button">
+          <span>Skip Intro</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
       </div>
-      <div class="col-4 col-md-6 text-muted">
-        <nav class="navbar navbar-expand-lg navbar-light">
-          <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ml-auto mr-5 mt-2">
-              <li class="nav-item">
-                <a class="nav-link" href="#home-section">Home <span class="sr-only">(current)</span></a>
-              </li>
-              <li class="nav-item">
-                  <a class="nav-link" href="#about-section">About</a>
-                </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#skills-section">Skills</a>
-              </li>
-              <li class="nav-item">
-                  <a class="nav-link" href="#projects-section">Projects</a>
-              </li>
-              <li class="nav-item">
-                  <a class="nav-link" href="#contact-section">Contact</a>
-              </li>
-            </ul>
-          </div>
-        </nav>
+      <div class="terminal-body">
+        <pre id="terminal-output" class="terminal-output"></pre><span id="terminal-cursor" class="terminal-cursor" aria-hidden="true"></span>
       </div>
-    </div>  
+    </div>
+  </div>
+
+  <!-- Subtle Page Loader -->
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Animated Background Atmosphere -->
+  <div class="bg-atmosphere" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+    <div class="bg-blob bg-blob-3"></div>
+    <div class="bg-particles">
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+    </div>
+    <div id="rain-effect" class="rain-effect"></div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header id="header" class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand brand-logo" href="#home-section">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>JEWEL JOSEPH LIJO</span>
+        </a>
+
+        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="toggler-line"></span>
+          <span class="toggler-line"></span>
+          <span class="toggler-line"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home-section">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about-section">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills-section">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects-section">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact-section">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
   </header>
-    <section id="home-section" style="padding-top: 3.8rem;">
-      <div class="row">
-        <div class="col-12 hero section dark-background">
-          <img class="img-fluid" src="Images/Home-Profile.jpg">
-        </div>
-      </div>
-    </section>
-    <section id="about-section" class="mt-5">
-      <h1 class="text-center"><strong><u>About</u></strong></h1>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home-section" class="hero-section d-flex align-items-center">
       <div class="container">
-        <div class="row">
-          <div class="col-md-6">
-            <img src="Images/Title&About-Profile.jpg" style="width: 55%;margin-top: 2.3rem;margin-left: 5rem;" class="rounded-circle" alt="about-image">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-7 order-2 order-lg-1">
+            <div class="hero-content">
+              <div class="hero-badge hero-stagger">
+                <span class="status-pulse" aria-hidden="true"></span>
+                <span>Portfolio</span>
+              </div>
+
+              <p class="hero-greeting hero-stagger">Hello, I'm</p>
+
+              <h1 class="hero-name hero-stagger">
+                <span class="gradient-text">JEWEL JOSEPH LIJO</span>
+              </h1>
+
+              <div class="hero-typing-wrap hero-stagger">
+                <span class="typing-prefix">I'm a </span>
+                <span id="typed-roles" class="typed-roles"></span>
+              </div>
+
+              <p class="hero-subtitle hero-stagger">
+                BCA Student &amp; Aspiring Software Developer crafting clean web interfaces, Python applications, and AI-powered solutions.
+              </p>
+
+              <div class="hero-actions hero-stagger d-flex flex-wrap gap-3">
+                <a href="#projects-section" class="btn-glow btn-primary-glow">
+                  <span>View Projects</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+                <a href="#contact-section" class="btn-glow btn-outline-glow">
+                  <span>Contact Me</span>
+                </a>
+              </div>
+            </div>
           </div>
-          <div class="col-md-6 mt-4" style="font-size: larger;font-style: oblique;">
-            <p>I'm Jewel Joseph Lijo, a third year BCA student studying at Santhigiri College of Computer Sciences, Vazhithala.
-              My goal is to become a skilled software developer who can create innovative and impactful applications.
-              I am a web designer.I am interested in web development.I am interested in building
-              attractive and dynamic user interfaces.I am passionate about learning new 
-              programming languages, technologies and frameworks.I am excited to dive into the 
-              world of coding and create innovative solutions that make a meaningful impact.
-              My ambition is to stay up-to-date with the latest technologies and trends, 
-              continuously challenge myself to improve, and contribute to the development of 
-              cutting-edge software that transforms the way people live and work.
-              I am thrilled to embark on this journey and explore the vast possibilities that the
-              field of software development has to offer.My projects are shown below. 
-            </p>
+
+          <div class="col-lg-5 order-1 order-lg-2 text-center">
+            <div class="hero-image-wrapper hero-stagger">
+              <div class="hero-image-glow" aria-hidden="true"></div>
+              <div class="hero-image-ring" aria-hidden="true"></div>
+              <div class="hero-image-frame">
+                <img class="img-fluid hero-profile-img" src="Images/Home-Profile.jpg" alt="Jewel Joseph Lijo">
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      </div>
     </section>
-    <section id="skills-section" style="padding-top: 3.5rem;">
-      <h1 class="text-center"><strong><u>Skills</u></strong></h1>
+
+    <!-- About Section -->
+    <section id="about-section" class="section-padding">
       <div class="container">
-        <div class="row">
-          <div class="col-md-6 mt-3">
-            <p style="font-family: 'Times New Roman', Times, serif;">Python<i style="font-family: 'Times New Roman', Times, serif;"> (75%)</i></p>
-            <div class="progress">
-              <div class="progress-bar progress-bar-striped bg-success" style="width: 75%;" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">Introduction</span>
+          <h2 class="section-title">About</h2>
+          <div class="section-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-card glass-panel reveal-up">
+          <div class="row align-items-center gy-4 gx-lg-5">
+            <div class="col-lg-5 text-center reveal-left">
+              <div class="about-image-container">
+                <div class="about-image-glow" aria-hidden="true"></div>
+                <img src="Images/Title&About-Profile.jpg" class="about-image img-fluid" alt="about-image">
+              </div>
             </div>
-          </div>
-          <div class="col-md-6 mt-3">
-            <p style="font-family: 'Times New Roman', Times, serif;">C<i style="font-family: 'Times New Roman', Times, serif;"> (70%)</i></p>
-            <div class="progress">
-              <div class="progress-bar progress-bar-striped bg-success" style="width: 70%" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-          <div class="col-md-6 mt-3">
-            <p style="font-family: 'Times New Roman', Times, serif;">JavaScript<i style="font-family: 'Times New Roman', Times, serif;"> (65%)</i></p>
-            <div class="progress">
-              <div class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 65%" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-          <div class="col-md-6 mt-3">
-            <p style="font-family: 'Times New Roman', Times, serif;">MySQL<i style="font-family: 'Times New Roman', Times, serif;"> (75%)</i></p>
-            <div class="progress">
-              <div class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-          <div class="col-md-6 mt-3">
-            <p style="font-family: 'Times New Roman', Times, serif;">HTML<i style="font-family: 'Times New Roman', Times, serif;"> (75%)</i></p>
-            <div class="progress">
-              <div class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-          <div class="col-md-6 mt-3">
-            <p style="font-family: 'Times New Roman', Times, serif;">CSS<i style="font-family: 'Times New Roman', Times, serif;"> (75%)</i></p>
-            <div class="progress">
-              <div class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-          <div class="col-md-6 mt-3">
-            <p style="font-family: 'Times New Roman', Times, serif;">Bootstrap<i style="font-family: 'Times New Roman', Times, serif;"> (75%)</i></p>
-            <div class="progress">
-              <div class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-          <div class="col-md-6 mt-3">
-            <p style="font-family: 'Times New Roman', Times, serif;">React<i style="font-family: 'Times New Roman', Times, serif;"> (40%)</i></p>
-            <div class="progress">
-              <div class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-          <div class="col-md-6 mt-3">
-            <p style="font-family: 'Times New Roman', Times, serif;">MongoDB<i style="font-family: 'Times New Roman', Times, serif;"> (60%)</i></p>
-            <div class="progress">
-              <div class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-          </div>
-          <div class="col-md-6 mt-3">
-            <p style="font-family: 'Times New Roman', Times, serif;">Python Django<i style="font-family: 'Times New Roman', Times, serif;"> (60%)</i></p>
-            <div class="progress">
-              <div class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+            <div class="col-lg-7 reveal-right">
+              <div class="about-text-wrapper">
+                <p class="about-text">I'm Jewel Joseph Lijo, a third year BCA student studying at Santhigiri College of Computer Sciences, Vazhithala.
+                  My goal is to become a skilled software developer who can create innovative and impactful applications.
+                  I am a web designer.I am interested in web development.I am interested in building
+                  attractive and dynamic user interfaces.I am passionate about learning new
+                  programming languages, technologies and frameworks.I am excited to dive into the
+                  world of coding and create innovative solutions that make a meaningful impact.
+                  My ambition is to stay up-to-date with the latest technologies and trends,
+                  continuously challenge myself to improve, and contribute to the development of
+                  cutting-edge software that transforms the way people live and work.
+                  I am thrilled to embark on this journey and explore the vast possibilities that the
+                  field of software development has to offer.My projects are shown below.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <section id="projects-section" class="mt-5">
-      <h1 class="text-center"><strong><u>Projects</u></strong></h1>
+
+    <!-- Skills Section -->
+    <section id="skills-section" class="section-padding">
       <div class="container">
-        <div class="row">
-          <div class="col-md-4 mt-5">
-            <h3>Hotel Management System</h3>
-            <p>This is a Hotel Management System created using tkinter library of python and 
-              MongoDB.This application provides an intuitive interface for managing hotel 
-              operations, including customer details, adding customers, updating customer details 
-              and more.</p>
-            <button type="button" class="btn btn-success"><a href="https://github.com/Jewel-Joseph-Lijo/Hotel_Management_System.git" class="text-white" style="text-decoration: none;">Source Code</a></button>
-          </div>
-          <div class="col-md-8 mt-5">
-            <img src="Images/Hotel_Management_System.png" class="img-fluid" alt="Hotel Management System">
-          </div>
-          <div class="col-md-4 mt-5">
-            <h3>Property Management System</h3>
-            <p>This is a Property Management System developed using Django, HTML5, CSS, Bootstrap 5,
-              JavaScript, and SQLite3. This platform simplifies core rental operations with features 
-              like property listings, tenant onboarding, rental applications, maintenance request 
-              tracking, rent due date management, and auto-generated payment receipts (PDF). With a 
-              clean UI and role-based access for Admin and Tenant, the system delivers a smooth and 
-              efficient property management experience end-to-end.</p>
-            <button type="button" class="btn btn-success"><a href="https://github.com/Jewel-Joseph-Lijo/Property_Management_System.git" class="text-white" style="text-decoration: none;">Source Code</a></button>
-          </div>
-          <div class="col-md-8 mt-4">
-            <div class="embed-responsive embed-responsive-16by9" style="padding-top: 0%;">
-              <video class="embed-responsive-item" controls autoplay loop muted playsinline>
-                <source src="Videos/Property_Management_System.mp4" type="video/mp4">
-              </video>
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">Technical Stack</span>
+          <h2 class="section-title">Skills</h2>
+          <div class="section-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="skills-grid">
+          <!-- C -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2z"/>
+                  <path d="M15 9.5a4 4 0 1 0 0 5"/>
+                </svg>
+              </div>
             </div>
+            <h3 class="skill-name">C</h3>
+            <span class="skill-category">Language</span>
           </div>
-          <div class="col-md-4 mt-5">
-            <h3>Emotion Identification System</h3>
-            <p>This is an Emotion Identification desktop application developed using Python, 
-              Machine Learning, and Tkinter. The system analyzes user-input text and classifies 
-              it into emotions such as Joy, Sadness, Fear, Anger, Surprise, and Love using 
-              TF-IDF vectorization and Logistic Regression. The project demonstrates practical 
-              implementation of Natural Language Processing (NLP), model training, optimization, 
-              and GUI development in a real-world application.</p>
-            <button type="button" class="btn btn-success"><a href="https://github.com/Jewel-Joseph-Lijo/Emotion_Identification_System.git" class="text-white" style="text-decoration: none;">Source Code</a></button>
-          </div>
-          <div class="col-md-8 mt-4">
-            <div class="embed-responsive embed-responsive-16by9" style="padding-top: 0%;">
-              <video class="embed-responsive-item" controls autoplay loop muted playsinline>
-                <source src="Videos/Emotion_Identification_System.mp4" type="video/mp4">
-              </video>
+
+          <!-- R -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M9 16V8h3.5a2.5 2.5 0 0 1 0 5H9"/>
+                  <path d="M12 13l3 3"/>
+                </svg>
+              </div>
             </div>
+            <h3 class="skill-name">R</h3>
+            <span class="skill-category">Language</span>
           </div>
-          <div class="col-md-4 mt-5">
-            <h3>Explain My Code</h3>
-            <p>Explain My Code is an AI-powered web application that helps developers and students 
-               understand source code by generating simple, human-readable explanations. Users can 
-               paste code snippets, select the programming language, and receive an AI-generated 
-               explanation describing the code's functionality, logic, workflow, and possible 
-               improvements.</p>
-            <button type="button" class="btn btn-success"><a href="https://github.com/Jewel-Joseph-Lijo/Explain-My-Code.git" class="text-white" style="text-decoration: none;">Source Code</a></button>
-          </div>
-          <div class="col-md-8 mt-4">
-            <div class="embed-responsive embed-responsive-16by9" style="padding-top: 0%;">
-              <video class="embed-responsive-item" controls autoplay loop muted playsinline>
-                <source src="Videos/Explain_My_Code.mp4" type="video/mp4">
-              </video>
+
+          <!-- Python -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2c-3.5 0-3.5 1.6-3.5 3v2h7v1H6.5C4.5 8 3 9.4 3 12s1.5 4 3.5 4H8v-2c0-1.6 1.2-3 3-3h5c1.4 0 2.5-1.1 2.5-2.5V5c0-1.4-1.3-3-3.5-3h-3z"/>
+                  <path d="M12 22c3.5 0 3.5-1.6 3.5-3v-2h-7v-1h9c2 0 3.5-1.4 3.5-4s-1.5-4-3.5-4H16v2c0 1.6-1.2 3-3 3H8c-1.4 0-2.5 1.1-2.5 2.5V19c0 1.4 1.3 3 3.5 3h3z"/>
+                </svg>
+              </div>
             </div>
+            <h3 class="skill-name">Python</h3>
+            <span class="skill-category">Language</span>
           </div>
-          <div class="col-md-4 mt-5">
-            <h3>FootballIQ - AI Player Overall Rating Predictor</h3>
-            <p>An AI-powered web application that predicts the overall rating of a football player 
-              based on their physical attributes, position, and performance statistics using 
-              Machine Learning. The application is built with Flask and uses Random Forest 
-              Regression models trained on the FIFA 23 player dataset.</p>
-            <button type="button" class="btn btn-success"><a href="https://github.com/Jewel-Joseph-Lijo/FootballIQ-AI_Player_Overall_Rating_Predictor.git" class="text-white" style="text-decoration: none;">Source Code</a></button>
-            <button type="button" class="btn btn-primary ml-3"><a href="https://footballiq-ai-uy5z.onrender.com" class="text-white" style="text-decoration: none;">Visit Website</a></button>
-          </div>
-          <div class="col-md-8 mt-4">
-            <div class="embed-responsive embed-responsive-16by9" style="padding-top: 0%;">
-              <video class="embed-responsive-item" controls autoplay loop muted playsinline>
-                <source src="Videos/FootballIQ.mp4" type="video/mp4">
-              </video>
+
+          <!-- Java -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M17 8h1a4 4 0 0 1 0 8h-1"/>
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/>
+                  <path d="M6 2v2M10 2v2M14 2v2"/>
+                </svg>
+              </div>
             </div>
+            <h3 class="skill-name">Java</h3>
+            <span class="skill-category">Language</span>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <path d="M10 10v5a2 2 0 0 1-2 2H7"/>
+                  <path d="M17 11.5c0-.8-.7-1.5-1.6-1.5-.9 0-1.6.6-1.6 1.4 0 1.8 3.2 1.2 3.2 3.1 0 .9-.7 1.5-1.7 1.5-1 0-1.7-.6-1.8-1.5"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">JavaScript</h3>
+            <span class="skill-category">Language</span>
+          </div>
+
+          <!-- MySQL -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                  <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+                  <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">MySQL</h3>
+            <span class="skill-category">Database</span>
+          </div>
+
+          <!-- SQLite -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/>
+                  <path d="M4.5 5.5v13c0 1.38 3.36 2.5 7.5 2.5s7.5-1.12 7.5-2.5v-13"/>
+                  <path d="M4.5 12c0 1.38 3.36 2.5 7.5 2.5s7.5-1.12 7.5-2.5"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">SQLite</h3>
+            <span class="skill-category">Database</span>
+          </div>
+
+          <!-- MongoDB -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2C9 6 7 9.5 7 13a5 5 0 0 0 10 0c0-3.5-2-7-5-11z"/>
+                  <path d="M12 10v12"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">MongoDB</h3>
+            <span class="skill-category">Database</span>
+          </div>
+
+          <!-- HTML -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M16 18l6-6-6-6"/>
+                  <path d="M8 6l-6 6 6 6"/>
+                  <path d="M14 4l-4 16"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">HTML</h3>
+            <span class="skill-category">Frontend</span>
+          </div>
+
+          <!-- CSS -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                  <path d="M9 10h6l-1 4-2 1-2-1"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">CSS</h3>
+            <span class="skill-category">Frontend</span>
+          </div>
+
+          <!-- Bootstrap -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="4"/>
+                  <path d="M9 7h4a2 2 0 0 1 0 4H9V7z"/>
+                  <path d="M9 11h4.5a2.25 2.25 0 0 1 0 4.5H9V11z"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">Bootstrap</h3>
+            <span class="skill-category">Framework</span>
+          </div>
+
+          <!-- React -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="2"/>
+                  <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(30 12 12)"/>
+                  <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-30 12 12)"/>
+                  <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(90 12 12)"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">React</h3>
+            <span class="skill-category">Library</span>
+          </div>
+
+          <!-- Flask -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 3h6"/>
+                  <path d="M10 3v5.5L5.2 17.8A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-2.7L14 8.5V3"/>
+                  <path d="M7.5 14.5h9"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">Flask</h3>
+            <span class="skill-category">Backend</span>
+          </div>
+
+          <!-- Python Django -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="16" rx="3"/>
+                  <path d="M8 9h2a3 3 0 0 1 0 6H8V9z"/>
+                  <path d="M15 9v6a2 2 0 0 1-2 2"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">Python Django</h3>
+            <span class="skill-category">Backend</span>
+          </div>
+
+          <!-- NumPy -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2l8.5 4.5v11L12 22l-8.5-4.5v-11L12 2z"/>
+                  <path d="M12 22V12M20.5 6.5L12 12 3.5 6.5"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">NumPy</h3>
+            <span class="skill-category">Data Science</span>
+          </div>
+
+          <!-- Pandas -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M6 4v16M10 4v7M10 15v5M14 4v5M14 13v7M18 4v16"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">Pandas</h3>
+            <span class="skill-category">Data Science</span>
+          </div>
+
+          <!-- Scikit-learn -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="6" cy="18" r="2"/>
+                  <circle cx="12" cy="11" r="2"/>
+                  <circle cx="18" cy="6" r="2"/>
+                  <path d="M7.5 16.5L10.5 12.5M13.5 9.5L16.5 7.5"/>
+                  <path d="M4 20h16"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">Scikit-learn</h3>
+            <span class="skill-category">Machine Learning</span>
+          </div>
+
+          <!-- Power BI -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="4" y="13" width="3.5" height="7" rx="1"/>
+                  <rect x="10.25" y="9" width="3.5" height="11" rx="1"/>
+                  <rect x="16.5" y="4" width="3.5" height="16" rx="1"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">Power BI</h3>
+            <span class="skill-category">Data Analytics</span>
+          </div>
+
+          <!-- Excel -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <path d="M9 4v16M3 10h18M3 15h18"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">Excel</h3>
+            <span class="skill-category">Data Analytics</span>
+          </div>
+
+          <!-- Canva -->
+          <div class="skill-card reveal-stagger">
+            <div class="skill-card-top">
+              <div class="skill-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M14.8 9.2a4 4 0 1 0 0 5.6"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="skill-name">Canva</h3>
+            <span class="skill-category">Design</span>
           </div>
         </div>
       </div>
     </section>
-    <section id="contact-section" class="p-5">
-      <h1 class="text-center"><strong><u>Contact</u></strong></h1>
+
+    <!-- Projects Section -->
+    <section id="projects-section" class="section-padding">
       <div class="container">
-        <div class="row">
-          <div class="col-12 text-center">
-            <p class="mt-3" style="font-size:x-large;font-style: oblique;"><b>You can contact me through my mail by clicking below</b></p>
-            <button type="button" class="mt-2 btn btn-success" style="width: 10em;font-size: x-large;"><a href="#" class="text-white" style="text-decoration: none;">Message</a></button>
-          </div>
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">Featured Work</span>
+          <h2 class="section-title">Projects</h2>
+          <div class="section-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 1: Hotel Management System -->
+          <article class="project-card tilt-card reveal-stagger">
+            <div class="row g-0 align-items-center">
+              <div class="col-lg-5 order-2 order-lg-1">
+                <div class="project-body">
+                  <span class="project-index">01</span>
+                  <h3 class="project-title">Hotel Management System</h3>
+                  <p class="project-description">This is a Hotel Management System created using tkinter library of python and
+                    MongoDB.This application provides an intuitive interface for managing hotel
+                    operations, including customer details, adding customers, updating customer details
+                    and more.</p>
+                  <div class="project-tags">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Tkinter</span>
+                    <span class="tech-badge">MongoDB</span>
+                  </div>
+                  <div class="project-actions">
+                    <a href="" class="btn-glow btn-source" data-empty-link="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+                      </svg>
+                      <span>Source Code</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7 order-1 order-lg-2">
+                <div class="project-media">
+                  <div class="project-media-inner">
+                    <img src="Images/Hotel_Management_System.png" class="project-preview-img" alt="Hotel Management System">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Property Management System -->
+          <article class="project-card tilt-card reveal-stagger">
+            <div class="row g-0 align-items-center">
+              <div class="col-lg-5 order-2 order-lg-1">
+                <div class="project-body">
+                  <span class="project-index">02</span>
+                  <h3 class="project-title">Property Management System</h3>
+                  <p class="project-description">This is a Property Management System developed using Django, HTML5, CSS, Bootstrap 5,
+                    JavaScript, and SQLite3. This platform simplifies core rental operations with features
+                    like property listings, tenant onboarding, rental applications, maintenance request
+                    tracking, rent due date management, and auto-generated payment receipts (PDF). With a
+                    clean UI and role-based access for Admin and Tenant, the system delivers a smooth and
+                    efficient property management experience end-to-end.</p>
+                  <div class="project-tags">
+                    <span class="tech-badge">Django</span>
+                    <span class="tech-badge">HTML5</span>
+                    <span class="tech-badge">CSS</span>
+                    <span class="tech-badge">Bootstrap 5</span>
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">SQLite3</span>
+                  </div>
+                  <div class="project-actions">
+                    <a href="" class="btn-glow btn-source" data-empty-link="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+                      </svg>
+                      <span>Source Code</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7 order-1 order-lg-2">
+                <div class="project-media">
+                  <div class="project-media-inner">
+                    <video class="project-preview-video" controls autoplay loop muted playsinline>
+                      <source src="Videos/Property_Management_System.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Emotion Identification System -->
+          <article class="project-card tilt-card reveal-stagger">
+            <div class="row g-0 align-items-center">
+              <div class="col-lg-5 order-2 order-lg-1">
+                <div class="project-body">
+                  <span class="project-index">03</span>
+                  <h3 class="project-title">Emotion Identification System</h3>
+                  <p class="project-description">This is an Emotion Identification desktop application developed using Python,
+                    Machine Learning, and Tkinter. The system analyzes user-input text and classifies
+                    it into emotions such as Joy, Sadness, Fear, Anger, Surprise, and Love using
+                    TF-IDF vectorization and Logistic Regression. The project demonstrates practical
+                    implementation of Natural Language Processing (NLP), model training, optimization,
+                    and GUI development in a real-world application.</p>
+                  <div class="project-tags">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Machine Learning</span>
+                    <span class="tech-badge">Tkinter</span>
+                    <span class="tech-badge">NLP</span>
+                    <span class="tech-badge">TF-IDF</span>
+                  </div>
+                  <div class="project-actions">
+                    <a href="" class="btn-glow btn-source" data-empty-link="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+                      </svg>
+                      <span>Source Code</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7 order-1 order-lg-2">
+                <div class="project-media">
+                  <div class="project-media-inner">
+                    <video class="project-preview-video" controls autoplay loop muted playsinline>
+                      <source src="Videos/Emotion_Identification_System.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Explain My Code -->
+          <article class="project-card tilt-card reveal-stagger">
+            <div class="row g-0 align-items-center">
+              <div class="col-lg-5 order-2 order-lg-1">
+                <div class="project-body">
+                  <span class="project-index">04</span>
+                  <h3 class="project-title">Explain My Code</h3>
+                  <p class="project-description">Explain My Code is an AI-powered web application that helps developers and students
+                    understand source code by generating simple, human-readable explanations. Users can
+                    paste code snippets, select the programming language, and receive an AI-generated
+                    explanation describing the code's functionality, logic, workflow, and possible
+                    improvements.</p>
+                  <div class="project-tags">
+                    <span class="tech-badge">AI</span>
+                    <span class="tech-badge">Web Application</span>
+                  </div>
+                  <div class="project-actions">
+                    <a href="" class="btn-glow btn-source" data-empty-link="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+                      </svg>
+                      <span>Source Code</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7 order-1 order-lg-2">
+                <div class="project-media">
+                  <div class="project-media-inner">
+                    <video class="project-preview-video" controls autoplay loop muted playsinline>
+                      <source src="Videos/Explain_My_Code.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: FootballIQ - AI Player Overall Rating Predictor -->
+          <article class="project-card tilt-card reveal-stagger">
+            <div class="row g-0 align-items-center">
+              <div class="col-lg-5 order-2 order-lg-1">
+                <div class="project-body">
+                  <span class="project-index">05</span>
+                  <h3 class="project-title">FootballIQ - AI Player Overall Rating Predictor</h3>
+                  <p class="project-description">An AI-powered web application that predicts the overall rating of a football player
+                    based on their physical attributes, position, and performance statistics using
+                    Machine Learning. The application is built with Flask and uses Random Forest
+                    Regression models trained on the FIFA 23 player dataset.</p>
+                  <div class="project-tags">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Flask</span>
+                    <span class="tech-badge">Machine Learning</span>
+                    <span class="tech-badge">Random Forest</span>
+                  </div>
+                  <div class="project-actions">
+                    <a href="" class="btn-glow btn-source" data-empty-link="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+                      </svg>
+                      <span>Source Code</span>
+                    </a>
+                    <a href="" class="btn-glow btn-primary-glow btn-visit" data-empty-link="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      </svg>
+                      <span>Visit Website</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-7 order-1 order-lg-2">
+                <div class="project-media">
+                  <div class="project-media-inner">
+                    <video class="project-preview-video" controls autoplay loop muted playsinline>
+                      <source src="Videos/FootballIQ.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
-    <footer id="footer" class="pt-4" style="margin-bottom:0rem; background-color: rgb(26, 21, 21); height: rem;">
-      <div class="row">
-        <div class="col-12 text-center">
-          <a href="https://www.linkedin.com/in/jewel-joseph-lijo-432793321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-linkedin mr-5" viewBox="0 0 16 16">
-              <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+
+    <!-- Contact Section -->
+    <section id="contact-section" class="section-padding">
+      <div class="container">
+        <div class="contact-card glass-panel text-center reveal-up">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title mb-3">Contact</h2>
+          <p class="contact-lead">You can contact me through my mail by clicking below</p>
+          <a href="#" class="btn-glow btn-primary-glow btn-contact">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
+            <span>Message</span>
           </a>
-          <a href="https://github.com/Jewel-Joseph-Lijo" class="text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-            </svg>
-          </a>
-          <hr style="border-color:white;width: 90%;">
-          <p class="text-white" style="font-family:'Courier New', Courier, monospace; font-size: large; font-weight:500;">Developed by Jewel Joseph Lijo</p>
         </div>
-      </div> 
-    </footer>
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="site-footer">
+    <div class="container text-center">
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/jewel-joseph-lijo-432793321?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/Jewel-Joseph-Lijo" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+          </svg>
+        </a>
+      </div>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <p class="footer-credit">Developed by Jewel Joseph Lijo</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Typed.js -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Custom Script -->
+  <script src="script.js"></script>
 </body>
 </html>
