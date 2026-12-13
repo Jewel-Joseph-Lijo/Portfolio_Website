@@ -26,5 +26,3 @@ Personal developer portfolio website showcasing my background, technical skills,
 ├── Images/         # Profile photos and project screenshots
 └── Videos/         # Project demonstration videos
 ```
-
-....
